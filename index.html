@@ -326,7 +326,7 @@ const CONFIG = {
   whatsapp: "244959299757",            // número da empresa em formato internacional, só dígitos
   brand: "Ango Drama",
   offerPrice: "5.000 Kz",
-  checkoutUrl: "https://universepay.online/pay/2e4c3517-0593-47a0-84f4-be04a20dd8de",
+  checkoutUrl: "comprar.html?serie=" + encodeURIComponent("A Criada Proibida do Rei Dragão") + (location.search ? "&" + location.search.slice(1) : ""), // checkout que envia o pedido para o WhatsApp
   metaPixelId: "",                      // opcional: ID do Meta Pixel para medir os anúncios
 };
 /* ======================================================== */
@@ -480,8 +480,12 @@ async function loadEp(i, autoAdvance = false) {
   $("t-dur").textContent = "0:00";
   $("unmute").classList.remove("on");
   store.set("last:" + s.slug, { n: e.n });
-  if (!e.free) {
+  if (!e.free) {   // episódio bloqueado -> vai sempre para a página de comprar
     vid.pause(); vid.removeAttribute("src"); vid.load(); vid.style.visibility = "hidden";
+    pixel("InitiateCheckout", { content_name: s.title, value: 5000, currency: "AOA" });
+    store.set("last:" + s.slug, { n: s.episodes.filter((x) => x.free).slice(-1)[0]?.n || 1 });
+    location.href = CONFIG.checkoutUrl;
+    return;
     $("poster").style.filter = "brightness(.35) blur(2px)";
     $("locked-txt").textContent = episodeProgress(s, e.n);
     $("locked").classList.add("on");
@@ -545,7 +549,7 @@ vid.addEventListener("timeupdate", () => {
 });
 vid.addEventListener("ended", () => {
   store.set(`pos:${P.s.slug}:${P.s.playbackVersion}:${P.s.episodes[P.i].n}`, 0);
-  if (P.i + 1 < P.s.episodes.length) return loadEp(P.i + 1, true);
+  if (P.i + 1 < P.s.episodes.length) return loadEp(P.i + 1, true); // se o próximo for bloqueado, vai para comprar.html
   showControls();
   center("pause");
   toast("Chegou ao último episódio disponível no leitor.");
