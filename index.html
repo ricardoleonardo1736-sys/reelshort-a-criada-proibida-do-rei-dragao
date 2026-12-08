@@ -343,6 +343,26 @@ const store = {
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); }
 
 // Optional Meta Pixel (works on your own hosting; leave the ID empty to disable)
+const BR_DESTINO = () => CONFIG.checkoutUrl + "&desconto=1";
+
+/* ===== Back-redirect: no 1.º "voltar" do navegador, abre o checkout com desconto (1 vez por visita) ===== */
+(function () {
+  const KEY = "ango:br";
+  const ja = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
+  let armado = false;
+  const armar = () => {
+    if (armado || ja() || BR_DESTINO() === null) return;
+    armado = true;
+    history.pushState({ br: 1 }, "", location.href);
+  };
+  ["pointerdown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, armar, { once: true, passive: true }));
+  addEventListener("popstate", () => {
+    if (!armado || ja()) return;
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    location.replace(BR_DESTINO());
+  });
+})();
+
 function pixel(event, data) { try { window.fbq && window.fbq("track", event, data || {}); } catch {} }
 if (CONFIG.metaPixelId) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");

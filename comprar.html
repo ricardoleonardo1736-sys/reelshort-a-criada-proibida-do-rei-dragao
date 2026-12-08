@@ -65,6 +65,9 @@
   @media (prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto}}
   .mais{color:var(--muted);font-size:14px;text-align:center;margin-top:12px}
   .mais b{color:var(--txt)}
+  .promo{background:linear-gradient(135deg,#ff2d55,#ff7a00);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.35}
+  .promo b{display:block;font-size:16px}
+  .price s{display:block;color:var(--muted);font-size:14px;font-weight:400}
   .field{margin-bottom:12px}
   .field label{display:block;font-size:14px;margin-bottom:6px}
   .field input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--txt);font-size:16px;outline:none}
@@ -92,13 +95,15 @@
 <div class="wrap">
   <header>
     <div class="logo">Ango<span>Drama</span></div>
-    <a class="back" href="index.html" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← Voltar</a>
+    <a class="back" href="index.html">← Voltar</a>
   </header>
 
   <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
 
   <h1>Desbloqueia todos os episódios</h1>
   <p class="sub">Escolhe o teu plano e termina o pedido no WhatsApp. Respondemos em poucos minutos.</p>
+
+  <div class="promo" id="promo" hidden><b>🎁 Ganhaste 1.000 Kz de desconto!</b>Oferta especial antes de saíres: acesso completo por 4.000 Kz em vez de 5.000 Kz.</div>
 
   <div class="serie" id="serieBox">
     <div>🎬</div>
@@ -167,6 +172,7 @@ const CONFIG = {
   // Número com indicativo, só dígitos (Angola = 244). Ex.: "244923000000"
   whatsapp: "244959299757",
   marca: "Ango Drama",
+  desconto: 1000,          // desconto do back-redirect (em Kz)
   plano: {
     nome: "ReelShort",
     duracao: "Acesso de 30 dias",
@@ -228,6 +234,9 @@ const kz = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " Kz";
 const qs = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
 const escolhidos = new Set();
+const DESCONTO = qs.get("desconto") === "1" ? CONFIG.desconto : 0;
+const PRECO_NORMAL = CONFIG.plano.preco;
+if (DESCONTO) { CONFIG.plano.preco = PRECO_NORMAL - DESCONTO; $("promo").hidden = false; document.querySelector(".badge").textContent = "-" + kz(DESCONTO); }
 
 // Série de onde a pessoa veio: ?serie=Nome  (ou usa o título da página anterior)
 const serie = qs.get("serie") || "";
@@ -237,7 +246,7 @@ if (serie) { $("serieNome").textContent = serie; $("serieBox").style.display = "
 const p = CONFIG.plano;
 $("planNome").textContent = p.nome;
 $("planDur").textContent = p.duracao;
-$("planPreco").textContent = kz(p.preco);
+$("planPreco").innerHTML = (DESCONTO ? `<s>${kz(PRECO_NORMAL)}</s>` : "") + kz(p.preco);
 $("planFeat").innerHTML = p.vantagens.map(v => `<li>${v}</li>`).join("");
 $("sumPlan").textContent = p.nome;
 $("sumPlanP").textContent = kz(p.preco);
@@ -316,10 +325,11 @@ $("cta").addEventListener("click", () => {
     `Olá! Quero comprar o acesso ${CONFIG.marca}.`,
     ``,
     `*Nome:* ${nome}`,
-    `*Plano:* ${p.nome} (${p.duracao.toLowerCase()}) - ${kz(p.preco)}`,
+    `*Plano:* ${p.nome} (${p.duracao.toLowerCase()}) - ${kz(p.preco)}${DESCONTO ? ` (era ${kz(PRECO_NORMAL)})` : ""}`,
     ...extrasSel().map(e => `*Extra:* ${e.nome} - ${kz(e.preco)}`),
     `*Total:* ${kz(total())}`,
   ];
+  if (DESCONTO) linhas.unshift(`🎁 *VIM PELO DESCONTO DE ${kz(DESCONTO).toUpperCase()}*`, ``);
   if (serie) linhas.push(`*Série:* ${serie}`);
   linhas.push(``, `Podem enviar-me a referência para pagar?`);
 
@@ -334,5 +344,26 @@ $("cta").addEventListener("click", () => {
   window.location.href = url;
 });
 $("nome").addEventListener("input", () => $("fNome").classList.remove("bad"));
+
+// destino do back-redirect: esta mesma página com desconto (não arma se já tiver desconto)
+const BR_DESTINO = () => { if (DESCONTO) return null; const u = new URLSearchParams(location.search); u.set("desconto", "1"); return "comprar.html?" + u.toString(); };
+/* ===== Back-redirect: no 1.º "voltar" do navegador, abre o checkout com desconto (1 vez por visita) ===== */
+(function () {
+  const KEY = "ango:br";
+  const ja = () => { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
+  let armado = false;
+  const armar = () => {
+    if (armado || ja() || BR_DESTINO() === null) return;
+    armado = true;
+    history.pushState({ br: 1 }, "", location.href);
+  };
+  ["pointerdown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, armar, { once: true, passive: true }));
+  addEventListener("popstate", () => {
+    if (!armado || ja()) return;
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    location.replace(BR_DESTINO());
+  });
+})();
+
 </script>
 </body>
