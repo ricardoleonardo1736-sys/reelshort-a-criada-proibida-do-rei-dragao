@@ -90,6 +90,14 @@
   .note{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
   footer{color:#6b6b6b;font-size:12px;line-height:1.5;margin-top:28px;text-align:center}
 </style>
+
+<!-- META PIXEL -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("init","2078503239476450");fbq("track","PageView");
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2078503239476450&ev=PageView&noscript=1"/></noscript>
+<!-- END META PIXEL -->
 </head>
 <body>
 <div class="wrap">
@@ -338,10 +346,10 @@ $("cta").addEventListener("click", () => {
   if (camp) linhas.push(``, `ref: ${camp}`);
 
   // Pixel da Meta (se estiver instalado no site)
-  try { if (window.fbq) fbq("track", "Lead", { value: total(), currency: "AOA", content_name: p.nome }); } catch (e) {}
+  try { if (window.fbq) fbq("track", "Lead", { content_name: DESCONTO ? p.nome + " (desconto)" : p.nome }); } catch (e) {}
 
   const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(linhas.join("\n"))}`;
-  window.location.href = url;
+  setTimeout(() => { window.location.href = url; }, 300); // dá tempo ao pixel de enviar
 });
 $("nome").addEventListener("input", () => $("fNome").classList.remove("bad"));
 

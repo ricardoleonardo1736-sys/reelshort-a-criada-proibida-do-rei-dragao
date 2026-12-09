@@ -178,26 +178,7 @@ footer h2 { font-size: 16px; color: var(--fg); margin-bottom: 8px; }
 .exit-offer .exit-dismiss { margin-top: 10px; padding: 10px; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script>
-  window.pixelId = "6af6203b4d1f4ef96331803b";
 
-  (function () {
-    var script = document.createElement("script");
-    script.src = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
-    script.async = true;
-    script.defer = true;
-    document.head.appendChild(script);
-  })();
-</script>
-<!-- UTMIFY SCRIPT -->
-<script
-  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
-  data-utmify-prevent-xcod-sck
-  data-utmify-prevent-subids
-  async
-  defer
-></script>
-<!-- END UTMIFY -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -327,7 +308,7 @@ const CONFIG = {
   brand: "Ango Drama",
   offerPrice: "5.000 Kz",
   checkoutUrl: "comprar.html?serie=" + encodeURIComponent("A Criada Proibida do Rei Dragão") + (location.search ? "&" + location.search.slice(1) : ""), // checkout que envia o pedido para o WhatsApp
-  metaPixelId: "",                      // opcional: ID do Meta Pixel para medir os anúncios
+  metaPixelId: "2078503239476450",                      // opcional: ID do Meta Pixel para medir os anúncios
 };
 /* ======================================================== */
 
@@ -502,9 +483,9 @@ async function loadEp(i, autoAdvance = false) {
   store.set("last:" + s.slug, { n: e.n });
   if (!e.free) {   // episódio bloqueado -> vai sempre para a página de comprar
     vid.pause(); vid.removeAttribute("src"); vid.load(); vid.style.visibility = "hidden";
-    pixel("InitiateCheckout", { content_name: s.title, value: 5000, currency: "AOA" });
+    pixel("InitiateCheckout", { content_name: s.title });
     store.set("last:" + s.slug, { n: s.episodes.filter((x) => x.free).slice(-1)[0]?.n || 1 });
-    location.href = CONFIG.checkoutUrl;
+    setTimeout(() => { location.href = CONFIG.checkoutUrl; }, 300); // dá tempo ao pixel de enviar
     return;
     $("poster").style.filter = "brightness(.35) blur(2px)";
     $("locked-txt").textContent = episodeProgress(s, e.n);
