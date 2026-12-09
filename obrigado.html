@@ -1,29 +1,90 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#111111">
-  <title>Obrigado | Ango Drama</title>
-  <style>
-    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: #111; color: #fff; }
-    main { width: min(100%, 440px); padding: clamp(22px, 7vw, 36px); background: #1c1c1c; border: 1px solid #393939; border-radius: 22px; }
-    .brand { margin: 0 0 14px; color: #ffe5b8; font-weight: 700; }
-    h1 { margin: 0; font-size: clamp(28px, 8vw, 38px); line-height: 1.1; }
-    p { margin: 16px 0 0; color: #d1d1d1; line-height: 1.55; }
-    a { display: grid; place-items: center; min-height: 50px; margin-top: 26px; padding: 12px 16px; border-radius: 999px; background: #25d366; color: #063918; font-weight: 750; text-align: center; text-decoration: none; }
-    a:focus-visible { outline: 2px solid #ffe5b8; outline-offset: 4px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Pedido registado | Ango Drama</title>
+<!-- META PIXEL -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("init","2078503239476450");fbq("track","PageView");
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2078503239476450&ev=PageView&noscript=1"/></noscript>
+<!-- END META PIXEL -->
+<style>
+  :root{--bg:#000;--card:#111;--line:#262626;--txt:#fff;--muted:#a3a3a3;--accent:#ff2d55;--wa:#25d366;--ok:#22c55e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+  main{width:min(100%,440px)}
+  .logo{font-weight:800;font-size:20px;margin-bottom:22px;text-align:center}
+  .logo span{color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:center}
+  .ok{width:64px;height:64px;border-radius:50%;background:rgba(34,197,94,.15);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px;font-size:32px;font-weight:800}
+  h1{font-size:26px;line-height:1.2;margin-bottom:8px}
+  .sub{color:var(--muted);font-size:15px;line-height:1.45}
+  .steps{text-align:left;display:grid;gap:12px;margin:22px 0 6px}
+  .steps div{display:flex;gap:12px;font-size:14px;line-height:1.4}
+  .steps span{flex:0 0 24px;height:24px;border-radius:50%;background:#1b1b1b;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:16px;border-radius:14px;background:var(--wa);color:#04210f;font-weight:800;font-size:17px;text-decoration:none}
+  .btn svg{width:22px;height:22px}
+  .back{display:block;margin-top:14px;color:var(--muted);font-size:14px;text-decoration:none}
+</style>
 </head>
 <body>
-  <main>
-    <p class="brand">Ango Drama</p>
-    <h1>Obrigado pela compra!</h1>
-    <p>Peça os dados de login pelo WhatsApp. Depois de confirmarmos o pagamento, enviamos os seus dados de acesso por lá.</p>
-    <a href="https://wa.me/244959299757?text=Ol%C3%A1%21%20Fiz%20o%20pagamento%20do%20acesso%20ao%20cat%C3%A1logo%20do%20Ango%20Drama.%20Podem%20confirmar%20o%20pagamento%20e%20enviar-me%20os%20dados%20de%20login%3F">Pedir dados de login no WhatsApp</a>
-  </main>
+<main>
+  <div class="logo">Ango<span>Drama</span></div>
+  <div class="card">
+    <div class="ok">✓</div>
+    <h1>Pedido registado!</h1>
+    <p class="sub">Obrigado pela tua compra. Falta só enviares o comprovativo para ativarmos o teu acesso.</p>
+    <div class="steps">
+      <div><span>1</span><p>Carrega no botão verde. O WhatsApp abre com a mensagem já escrita.</p></div>
+      <div><span>2</span><p>Envia a mensagem com o <b>comprovativo do pagamento</b>.</p></div>
+      <div><span>3</span><p>Confirmamos o pagamento e recebes os dados de acesso à ReelShort em poucos minutos.</p></div>
+    </div>
+    <a class="btn" id="wa" href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 1 1 8 4.42m8.03-17.46A11.25 11.25 0 0 0 12.05.75C5.82.75.75 5.82.75 12.05c0 1.99.52 3.93 1.51 5.65L.65 23.25l5.68-1.49a11.3 11.3 0 0 0 5.72 1.46c6.23 0 11.3-5.07 11.3-11.3 0-3.02-1.18-5.86-3.27-8"/></svg>
+      Receber o meu acesso
+    </a>
+    <a class="back" href="index.html">Voltar às séries</a>
+  </div>
+</main>
+<script>
+/* ===================== CONFIGURAÇÃO ===================== */
+const CONFIG = {
+  whatsapp: "244959299757",
+  // A Meta não aceita kwanzas (AOA) nos eventos, por isso o valor da compra vai em dólares.
+  // Ajusta ao câmbio do dia, se quiseres.
+  valorUSD: { normal: 5.5, desconto: 4.4 }
+};
+/* ======================================================== */
+
+let pedido = null;
+try { pedido = JSON.parse(localStorage.getItem("ango:compra") || "null"); } catch (e) {}
+
+// Regista a compra no pixel só uma vez, e só se a pessoa passou pelo checkout nas últimas 3 horas
+// (evita contar compras de quem abre esta página diretamente ou a recarrega).
+if (pedido && Date.now() - pedido.t < 3 * 60 * 60 * 1000 && !pedido.registado) {
+  const valor = pedido.desconto ? CONFIG.valorUSD.desconto : CONFIG.valorUSD.normal;
+  fbq("track", "Purchase", { value: valor, currency: "USD", content_name: "ReelShort 30 dias" + (pedido.desconto ? " (desconto)" : "") });
+  pedido.registado = true;
+  try { localStorage.setItem("ango:compra", JSON.stringify(pedido)); } catch (e) {}
+}
+
+const kz = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " Kz";
+const linhas = ["✅ *JÁ PAGUEI* — quero receber o meu acesso Ango Drama.", ""];
+if (pedido) {
+  if (pedido.desconto) linhas.unshift("🎁 *VIM PELO DESCONTO DE 1.000 KZ*", "");
+  if (pedido.nome) linhas.push(`*Nome:* ${pedido.nome}`);
+  if (pedido.tel) linhas.push(`*WhatsApp:* ${pedido.tel}`);
+  linhas.push(`*Valor pago:* ${kz(pedido.preco)}${pedido.desconto ? " (com desconto)" : ""} — Ref. Multicaixa`);
+  if (pedido.serie) linhas.push(`*Série:* ${pedido.serie}`);
+}
+linhas.push("", "Segue o comprovativo do pagamento:");
+if (pedido && pedido.ref) linhas.push("", `ref: ${pedido.ref}`);
+document.getElementById("wa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(linhas.join("\n"))}`;
+</script>
 </body>
 </html>

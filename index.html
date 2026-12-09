@@ -324,7 +324,9 @@ const store = {
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); }
 
 // Optional Meta Pixel (works on your own hosting; leave the ID empty to disable)
-const BR_DESTINO = () => CONFIG.checkoutUrl + "&desconto=1";
+// Back-redirect com desconto (4.000 Kz). Põe false para desligar.
+const BACK_REDIRECT_DESCONTO = true;
+const BR_DESTINO = () => BACK_REDIRECT_DESCONTO ? CONFIG.checkoutUrl + "&desconto=1" : null;
 
 /* ===== Back-redirect: no 1.º "voltar" do navegador, abre o checkout com desconto (1 vez por visita) ===== */
 (function () {

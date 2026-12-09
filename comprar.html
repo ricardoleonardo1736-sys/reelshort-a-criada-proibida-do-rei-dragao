@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Comprar acesso | Ango Drama</title>
-<meta name="description" content="Desbloqueia mais de 300 séries e doramas. Pede o teu acesso pelo WhatsApp.">
+<meta name="description" content="Desbloqueia mais de 300 séries. Paga por referência Multicaixa e recebe o acesso em minutos.">
 <style>
   :root{
     --bg:#000; --card:#111; --card2:#181818; --line:#262626;
-    --txt:#fff; --muted:#a3a3a3; --accent:#ff2d55; --wa:#25d366; --ok:#22c55e;
+    --txt:#fff; --muted:#a3a3a3; --accent:#ff2d55; --wa:#ff2d55; --ok:#22c55e;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -68,6 +68,49 @@
   .promo{background:linear-gradient(135deg,#ff2d55,#ff7a00);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.35}
   .promo b{display:block;font-size:16px}
   .price s{display:block;color:var(--muted);font-size:14px;font-weight:400}
+
+  /* banner */
+  .hero{position:relative;overflow:hidden;border-radius:22px;min-height:250px;margin-bottom:18px;
+        background:radial-gradient(120% 90% at 100% 0%,#ff2d55 0%,#7a0f2a 38%,#1a0710 70%,#0b0b0b 100%);border:1px solid #3a1420}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 10% 110%,rgba(255,122,0,.35),transparent 70%)}
+  .fan{position:absolute;right:-26px;top:26px;width:190px;height:210px}
+  .fan img{position:absolute;width:100px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.15)}
+  .fan img:nth-child(1){left:0;top:30px;transform:rotate(-12deg);opacity:.9}
+  .fan img:nth-child(2){left:78px;top:40px;transform:rotate(10deg);opacity:.9}
+  .fan img:nth-child(3){left:40px;top:0;transform:rotate(-2deg);z-index:2;width:112px}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.85) 55%,rgba(10,10,10,.1) 85%);pointer-events:none}
+  .hero-in{position:relative;z-index:3;padding:20px 18px;max-width:64%}
+  .hero-tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);font-size:12px;font-weight:700;padding:5px 10px;border-radius:30px;margin-bottom:12px}
+  .hero h1{font-size:25px;line-height:1.12;margin-bottom:8px;letter-spacing:-.4px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff9a3c,#ff2d55);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:#e5e5e5;font-size:14px;line-height:1.4}
+  .hero-price{margin-top:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .hero-price b{font-size:28px;letter-spacing:-.5px}
+  .hero-price s{color:#bdbdbd;font-size:15px}
+  .hero-price s:empty{display:none}
+  .hero-price small{color:#d4d4d4;font-size:12px;width:100%}
+  /* passos com nomes */
+  .steps2{display:flex;gap:8px;margin-bottom:18px}
+  .steps2 div{flex:1;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .steps2 div::before{content:"";display:block;height:4px;border-radius:4px;background:var(--line);margin-bottom:6px}
+  .steps2 div.on{color:var(--txt)}
+  .steps2 div.on::before{background:var(--accent)}
+  /* pagamento */
+  .pay{background:linear-gradient(180deg,#141414,#0f0f0f);border:2px solid var(--accent);border-radius:18px;padding:16px;margin-top:4px;scroll-margin-top:16px}
+  .pay-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+  .pay-head b{font-size:17px}
+  .pay-head span{font-size:12px;color:var(--muted);text-align:right}
+  .ref{display:flex;align-items:center;gap:10px;background:#0a0a0a;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+  .ref span{font-size:12px;color:var(--muted);width:72px;flex:0 0 72px}
+  .ref b{flex:1;font-size:19px;letter-spacing:.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ref button{border:1px solid #3a3a3a;background:#1c1c1c;color:#fff;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:600;cursor:pointer}
+  .ref button.ok{background:var(--ok);border-color:var(--ok);color:#04210f}
+  .tabs{display:flex;background:#0a0a0a;border:1px solid var(--line);border-radius:12px;padding:4px;margin:14px 0 10px}
+  .tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer}
+  .tabs button.on{background:#232323;color:#fff}
+  ol.instr{padding-left:20px;display:grid;gap:7px;font-size:14px;line-height:1.4;color:#e5e5e5}
+  .warn{margin-top:12px;background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.35);color:#ffd36b;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4}
+  .cta.pago{background:var(--ok);color:#04210f}
   .field{margin-bottom:12px}
   .field label{display:block;font-size:14px;margin-bottom:6px}
   .field input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--txt);font-size:16px;outline:none}
@@ -84,7 +127,7 @@
   .trust{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:14px}
   .bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,#000 70%,rgba(0,0,0,0));padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
   .bar .in{max-width:480px;margin:0 auto}
-  .cta{width:100%;border:0;border-radius:14px;background:var(--wa);color:#04210f;font-size:17px;font-weight:800;padding:17px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+  .cta{width:100%;border:0;border-radius:14px;background:var(--wa);color:#fff;font-size:17px;font-weight:800;padding:17px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
   .cta:active{transform:scale(.99)}
   .cta svg{width:22px;height:22px}
   .note{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
@@ -106,10 +149,17 @@ fbq("init","2078503239476450");fbq("track","PageView");
     <a class="back" href="index.html">← Voltar</a>
   </header>
 
-  <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+  <section class="hero">
+    <div class="fan" id="fan"></div>
+    <div class="hero-in">
+      <span class="hero-tag">🔓 Acesso total · 30 dias</span>
+      <h1>Vê <em>todos</em> os episódios, sem esperar</h1>
+      <p>Mais de 300 séries desbloqueadas. Pagas uma vez e vês tudo.</p>
+      <div class="hero-price"><s id="heroOld"></s><b id="heroPreco"></b><small>pagamento único · sem renovação automática</small></div>
+    </div>
+  </section>
 
-  <h1>Desbloqueia todos os episódios</h1>
-  <p class="sub">Escolhe o teu plano e termina o pedido no WhatsApp. Respondemos em poucos minutos.</p>
+  <div class="steps2" id="steps2"><div class="on">1 · Dados</div><div>2 · Pagamento</div><div>3 · Acesso</div></div>
 
   <div class="promo" id="promo" hidden><b>🎁 Ganhaste 1.000 Kz de desconto!</b>Oferta especial antes de saíres: acesso completo por 4.000 Kz em vez de 5.000 Kz.</div>
 
@@ -145,12 +195,27 @@ fbq("init","2078503239476450");fbq("track","PageView");
     <input id="nome" autocomplete="name" placeholder="Como te chamas?">
     <div class="err">Escreve o teu nome.</div>
   </div>
+  <div class="field" id="fTel">
+    <label for="tel">Número de WhatsApp</label>
+    <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="9XX XXX XXX">
+    <div class="err">Escreve um número angolano válido (9 dígitos, começa por 9).</div>
+  </div>
+
+  <section class="pay" id="pay" hidden>
+    <div class="pay-head"><b>Pagamento por Referência</b><span>Multicaixa Express<br>ou ATM</span></div>
+    <div class="ref"><span>Entidade</span><b id="rEnt"></b><button type="button" data-copy="rEnt">Copiar</button></div>
+    <div class="ref"><span>Referência</span><b id="rRef"></b><button type="button" data-copy="rRef">Copiar</button></div>
+    <div class="ref"><span>Montante</span><b id="rVal"></b><button type="button" data-copy="rVal">Copiar</button></div>
+    <div class="tabs"><button type="button" class="on" data-t="mx">Multicaixa Express</button><button type="button" data-t="atm">ATM</button></div>
+    <ol class="instr" id="instr"></ol>
+    <div class="warn">⚠️ Paga exatamente <b id="rVal2"></b>. Depois carrega em <b>“Já paguei”</b> e envia o comprovativo no WhatsApp para receberes o acesso.</div>
+  </section>
 
   <div class="label">Como funciona</div>
   <div class="how">
-    <div><span>1</span><p>Carregas no botão verde e o WhatsApp abre com o teu pedido já escrito.</p></div>
-    <div><span>2</span><p>Enviamos-te a referência para pagares no Multicaixa Express ou num ATM.</p></div>
-    <div><span>3</span><p>Depois de confirmarmos o pagamento, recebes o acesso no WhatsApp.</p></div>
+    <div><span>1</span><p>Escreves o teu nome e WhatsApp e carregas em <b>Gerar pagamento</b>.</p></div>
+    <div><span>2</span><p>Pagas por referência no <b>Multicaixa Express</b> ou num <b>ATM</b>.</p></div>
+    <div><span>3</span><p>Carregas em <b>Já paguei</b>, envias o comprovativo e recebes o acesso em minutos.</p></div>
   </div>
 
   <div class="summary">
@@ -160,7 +225,7 @@ fbq("init","2078503239476450");fbq("track","PageView");
   </div>
 
   <div class="trust">
-    <span>🔒 Sem cartão</span><span>🔁 Sem renovação automática</span><span>💬 Apoio no WhatsApp</span>
+    <span>🔒 Pagamento Multicaixa</span><span>🔁 Sem renovação automática</span><span>💬 Apoio no WhatsApp</span>
   </div>
 
   <footer id="rodape"></footer>
@@ -168,10 +233,10 @@ fbq("init","2078503239476450");fbq("track","PageView");
 
 <div class="bar"><div class="in">
   <button class="cta" id="cta" type="button">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 1 1 8 4.42m8.03-17.46A11.25 11.25 0 0 0 12.05.75C5.82.75.75 5.82.75 12.05c0 1.99.52 3.93 1.51 5.65L.65 23.25l5.68-1.49a11.3 11.3 0 0 0 5.72 1.46c6.23 0 11.3-5.07 11.3-11.3 0-3.02-1.18-5.86-3.27-8"/></svg>
-    <span id="ctaTxt">Pedir no WhatsApp</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <span id="ctaTxt">Gerar pagamento</span>
   </button>
-  <div class="note">Abre o WhatsApp com o pedido já escrito. Só tens de carregar em enviar.</div>
+  <div class="note" id="note">Pagamento por referência Multicaixa. Sem cartão.</div>
 </div></div>
 
 <script>
@@ -180,6 +245,8 @@ const CONFIG = {
   // Número com indicativo, só dígitos (Angola = 244). Ex.: "244923000000"
   whatsapp: "244959299757",
   marca: "Ango Drama",
+  // Dados de pagamento por referência (Multicaixa)
+  pagamento: { entidade: "00525", referencia: "964079124" },
   desconto: 1000,          // desconto do back-redirect (em Kz)
   plano: {
     nome: "ReelShort",
@@ -241,6 +308,7 @@ const CONFIG = {
 const kz = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " Kz";
 const qs = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
+var fase = 1;
 const escolhidos = new Set();
 const DESCONTO = qs.get("desconto") === "1" ? CONFIG.desconto : 0;
 const PRECO_NORMAL = CONFIG.plano.preco;
@@ -317,41 +385,82 @@ function atualizar() {
   $("sumExtras").innerHTML = extrasSel().map(e =>
     `<div class="row"><span>${e.nome}</span><span>${kz(e.preco)}</span></div>`).join("");
   $("sumTot").textContent = kz(total());
-  $("ctaTxt").textContent = "Pedir no WhatsApp · " + kz(total());
+  $("ctaTxt").textContent = (fase === 2 ? "Já paguei · enviar comprovativo" : "Gerar pagamento · " + kz(total()));
 }
 atualizar();
 
 $("rodape").innerHTML = `${CONFIG.marca} é um serviço independente. ReelShort é uma marca do seu respetivo dono.`;
 
-// Enviar para o WhatsApp
-$("cta").addEventListener("click", () => {
+// ===== Checkout próprio: 1) dados  2) referência Multicaixa  3) "Já paguei" -> obrigado.html =====
+// banner: 3 capas em leque + preço
+(function () {
+  const capas = lista.filter(s => s.capa).slice(0, 3); // 1.ª = série que a pessoa estava a ver
+  if (capas.length === 3) capas.push(capas.shift()); // a 1.ª fica à frente (3.ª posição no leque)
+  $("fan").innerHTML = capas.map(s => `<img src="${s.capa}" alt="">`).join("");
+  $("heroPreco").textContent = kz(p.preco);
+  if (DESCONTO) $("heroOld").textContent = kz(PRECO_NORMAL);
+})();
+$("rEnt").textContent = CONFIG.pagamento.entidade;
+$("rRef").textContent = CONFIG.pagamento.referencia.replace(/(\d{3})(?=\d)/g, "$1 ");
+$("rVal").textContent = kz(total());
+$("rVal2").textContent = kz(total());
+const INSTR = {
+  mx: ["Abre a app <b>Multicaixa Express</b>.", "Vai a <b>Pagamentos</b> → <b>Pagamento por Referência</b>.",
+       "Escreve a <b>Entidade</b>, a <b>Referência</b> e o <b>Montante</b> acima.", "Confirma com o teu PIN e guarda o comprovativo."],
+  atm: ["Insere o cartão e escreve o PIN.", "Escolhe <b>Pagamentos</b> → <b>Pagamentos por Referência</b>.",
+        "Escreve a <b>Entidade</b>, a <b>Referência</b> e o <b>Montante</b> acima.", "Confirma e tira foto ao talão."]
+};
+const mostrarInstr = t => {
+  $("instr").innerHTML = INSTR[t].map(x => `<li>${x}</li>`).join("");
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+};
+mostrarInstr("mx");
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => mostrarInstr(b.dataset.t)));
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const txt = $(b.dataset.copy).textContent.replace(/\s|Kz|\./g, "");
+  const ok = () => { b.textContent = "Copiado ✓"; b.classList.add("ok"); setTimeout(() => { b.textContent = "Copiar"; b.classList.remove("ok"); }, 1800); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, ok);
+  else { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); ok(); }
+}));
+const telLimpo = () => $("tel").value.replace(/\D/g, "").replace(/^(00)?244/, "");
+function validar() {
+  let ok = true;
   const nome = $("nome").value.trim();
-  if (!nome) { $("fNome").classList.add("bad"); $("nome").focus(); return; }
-  $("fNome").classList.remove("bad");
+  $("fNome").classList.toggle("bad", !nome); if (!nome) ok = false;
+  const telOk = /^9\d{8}$/.test(telLimpo());
+  $("fTel").classList.toggle("bad", !telOk); if (!telOk) ok = false;
+  if (!ok) (nome ? $("tel") : $("nome")).focus();
+  return ok;
+}
+["nome", "tel"].forEach(id => $(id).addEventListener("input", () => $(id === "nome" ? "fNome" : "fTel").classList.remove("bad")));
+const passos = n => document.querySelectorAll("#steps2 div").forEach((d, i) => d.classList.toggle("on", i < n));
 
-  const linhas = [
-    `Olá! Quero comprar o acesso ${CONFIG.marca}.`,
-    ``,
-    `*Nome:* ${nome}`,
-    `*Plano:* ${p.nome} (${p.duracao.toLowerCase()}) - ${kz(p.preco)}${DESCONTO ? ` (era ${kz(PRECO_NORMAL)})` : ""}`,
-    ...extrasSel().map(e => `*Extra:* ${e.nome} - ${kz(e.preco)}`),
-    `*Total:* ${kz(total())}`,
-  ];
-  if (DESCONTO) linhas.unshift(`🎁 *VIM PELO DESCONTO DE ${kz(DESCONTO).toUpperCase()}*`, ``);
-  if (serie) linhas.push(`*Série:* ${serie}`);
-  linhas.push(``, `Podem enviar-me a referência para pagar?`);
-
-  // Origem do anúncio (fica no fim da mensagem para saberes que anúncio converteu)
-  const camp = qs.get("utm_content") || qs.get("utm_campaign");
-  if (camp) linhas.push(``, `ref: ${camp}`);
-
-  // Pixel da Meta (se estiver instalado no site)
-  try { if (window.fbq) fbq("track", "Lead", { content_name: DESCONTO ? p.nome + " (desconto)" : p.nome }); } catch (e) {}
-
-  const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(linhas.join("\n"))}`;
-  setTimeout(() => { window.location.href = url; }, 300); // dá tempo ao pixel de enviar
+$("cta").addEventListener("click", () => {
+  if (fase === 1) {
+    if (!validar()) return;
+    fase = 2; passos(2);
+    $("pay").hidden = false;
+    $("cta").classList.add("pago");
+    $("note").textContent = "Carrega só depois de fazeres o pagamento.";
+    atualizar();
+    $("pay").scrollIntoView({ behavior: "smooth", block: "start" });
+    try { if (window.fbq) fbq("track", "AddPaymentInfo", { content_name: DESCONTO ? p.nome + " (desconto)" : p.nome }); } catch (e) {}
+    return;
+  }
+  // fase 2: "Já paguei"
+  if (!validar()) return;
+  try {
+    localStorage.setItem("ango:compra", JSON.stringify({
+      t: Date.now(), preco: total(), desconto: !!DESCONTO, serie: serie,
+      nome: $("nome").value.trim(), tel: telLimpo(),
+      ref: qs.get("utm_content") || qs.get("utm_campaign") || ""
+    }));
+  } catch (e) {}
+  passos(3);
+  $("cta").disabled = true; $("ctaTxt").textContent = "A registar…";
+  setTimeout(() => { window.location.href = "obrigado.html"; }, 200);
 });
-$("nome").addEventListener("input", () => $("fNome").classList.remove("bad"));
+window.addEventListener("pageshow", () => { $("cta").disabled = false; atualizar(); });
 
 // destino do back-redirect: esta mesma página com desconto (não arma se já tiver desconto)
 const BR_DESTINO = () => { if (DESCONTO) return null; const u = new URLSearchParams(location.search); u.set("desconto", "1"); return "comprar.html?" + u.toString(); };
